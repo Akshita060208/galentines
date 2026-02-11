@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Galentine 💖</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #ffd6e8;
+  overflow-x: hidden;
+}
+
+/* SCREENS */
+.screen {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 40px;
+   position: relative;
+  z-index: 2;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Floating Hearts */
+.hearts-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  font-size: 22px;
+  animation: floatUp 6s linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  z-index: 9999;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+/* BUTTONS */
+.btn {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: hotpink;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.btn-purple {
+  background: #9b5de5;
+}
+
+.btn-grey {
+  background: #aaa;
+  border-radius: 30px;
+  padding: 3px 3px 3px;
+   width: 70px;
+    height: 35px;
+
+}
+
+.btn2 {
+    padding: 3px 3px 3px;
+    border-radius: 80px;
+    width: 35px;
+    height: 35px;
+     position: fixed;
+  bottom: 20px;      /* Adjust distance from bottom */
+  left: 90%;        /* Adjust distance from left */
+  z-index: 1000;
+    
+}
+
+
+
+/* CARDS */
+.cards {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 200px;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+  transform: rotate(3deg) scale(1.05);
+}
+
+/* YES / NO PAGE */
+.choice-box {
+  position: relative;
+  width: 100%;
+  height: 250px;
+}
+
+
+#noBtn {
+  position: absolute;
+}
+
+
+
+h1 {
+  color: #ff3c8a;
+  margin-bottom: 10px;
+  font-family: cursive;
+
+}
+
+p {
+  font-size: 18px;
+  font-family: 'Times New Roman', Times, serif;
+}
+</style>
+</head>
+
+<body>
+<div class="hearts-container" id="hearts"></div>
+<audio id="song" src="song.mp3"></audio>
+
+
+<!-- PAGE 1 -->
+<div class="screen active" id="page1">
+  <h1 style="font-family: cursive;">WILL U BE MY GALENTINE? 💕</h1>
+  <p>because life is better with u baby girl</p>
+  <button class="btn" onclick="nextPage(2)">Start Here 💖</button>
+  <button class="btn2" onclick="playSong()">🎵</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="page2">
+  <h1 style="font-family: cursive;">Why I Like My Friendship 💗</h1>
+
+  <div class="cards">
+    <div class="card">You always make me smile 🥺</div>
+    <div class="card">We understand each other 💞</div>
+    <div class="card">Our memories are precious ✨</div>
+    <div class="card">You’re my safe place 💖</div>
+  </div>
+
+  <button class="btn" onclick="nextPage(3)">One More Thing 👀</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen" id="page3">
+  <h1>Will u be my Galentine? 💘</h1>
+
+  <div class="choice-box">
+    <button class="btn btn-purple" onclick="yesClicked()">YES! Obviously 💜</button>
+    <button class="btn btn-grey" id="noBtn">NO 🙃</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="screen" id="page4">
+  <h1>YAY!!! 🎉💖</h1>
+
+  <p><strong>Galentine’s Day Confirmed!</strong></p>
+  <p>📅 When: whenever u like</p>
+  <p>📍 Where: our fav spot</p>
+
+  <h2 style="margin-top:20px;">I like me better when I'm with u 💕</h2>
+</div>
+
+<script>
+/* PAGE SWITCH */
+function nextPage(num) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("page" + num).classList.add("active");
+}
+
+/* MUSIC */
+function playSong() {
+  document.getElementById("song").play();
+}
+
+/* HEARTS */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 30 + 15 + "px";
+
+  document.getElementById("hearts").appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+
+/* NO BUTTON MOVE */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", () => {
+  const container = document.querySelector(".choice-box");
+
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+
+/* YES CLICK */
+function yesClicked() {
+  nextPage(4);
+  partyPopper();
+}
+
+/* CONFETTI */
+function partyPopper() {
+  for (let i = 0; i < 500; i++) {
+    const conf = document.createElement("div");
+    conf.className = "confetti";
+
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.backgroundColor =
+      `hsl(${Math.random() * 360}, 90%, 65%)`;
+
+    conf.style.animationDuration =
+      Math.random() *2 + 2 + "s";
+
+    document.body.appendChild(conf);
+
+    setTimeout(() => conf.remove(), 4000);
+  }
+}
+
+</script>
+
+</body>
+</html>
